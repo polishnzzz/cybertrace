@@ -6,7 +6,18 @@
     <meta name="keywords" content="кибербезопасность, информатика, квесты, шифры, алгоритмы, школа">
     <meta name="description" content="CyberTrace — образовательный веб-ресурс для школьников 5-9 классов. Изучай информатику через детективные квесты.">
     <link rel="icon" href="images/logo.png" type="image/png">
+    
+    <!-- 1. Подключение внешней таблицы стилей -->
     <link rel="stylesheet" href="style.css">
+    
+    <!-- 2. ВНУТРЕННИЕ СТИЛИ (в теге style) -->
+    <style>
+        .page-title p {
+            font-style: italic; 
+            color: #8A9600; /* Тёмно-зеленый цвет для подзаголовка */
+        }
+    </style>
+    
     <title>CyberTrace | Расследования</title>
 </head>
 <body>
@@ -31,7 +42,8 @@
 
     <main>
         <section class="page-title">
-            <h1>Выбери расследование</h1>
+            <!-- 3. ДОБАВЛЕН ID для заголовка -->
+            <h1 id="main-title">Выбери расследование</h1>
             <p>Нажми на карточку, чтобы открыть дело</p>
         </section>
 
@@ -45,7 +57,8 @@
                 <p>В лаборатории пропал ключевой алгоритм сортировки...</p>
                 <div class="card-footer">
                     <span class="difficulty">★★★☆☆ · 15 мин</span>
-                    <a href="lab.html" class="btn btn-primary">Начать →</a>
+                    <!-- 4. ДОБАВЛЕН ВСТРОЕННЫЙ СТИЛЬ (inline) для тени кнопки -->
+                    <a href="lab.html" class="btn btn-primary" style="box-shadow: 0 4px 6px rgba(83, 37, 9, 0.2);">Начать →</a>
                 </div>
             </article>
 

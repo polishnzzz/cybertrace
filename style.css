@@ -39,12 +39,14 @@ body {
     gap: 10px;
 }
 
+/* Селектор-потомок (вложенный) */
 .main-nav ul {
     display: flex;
     list-style: none;
     gap: 30px;
 }
 
+/* Селектор-потомок */
 .main-nav a {
     color: rgba(255, 255, 255, 0.6);
     text-decoration: none;
@@ -77,12 +79,14 @@ main {
     margin-bottom: 40px;
 }
 
+/* Grid-разметка */
 .cases-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
+/* Селектор по классу */
 .case-card {
     background-color: var(--white);
     border: 1px solid var(--border-color);
@@ -133,6 +137,7 @@ main {
     font-size: 14px;
 }
 
+/* Селектор по классу для кнопок */
 .btn {
     padding: 10px 20px;
     border-radius: 8px;
@@ -199,6 +204,7 @@ input, select {
     margin-bottom: 20px;
 }
 
+/* Вложенный селектор (потомок) + селектор класса */
 .algorithm-blocks li {
     background-color: #FFF6ED;
     padding: 15px;
@@ -254,7 +260,7 @@ input, select {
 }
 
 .bottom-nav {
-    display: none; /* По умолчанию скрыто на ПК */
+    display: none; 
 }
 
 /* =========== ПЛАНШЕТ =========== */
@@ -277,7 +283,7 @@ input, select {
         font-size: 18px;
     }
     .main-nav {
-        display: none; /* Прячем верхнее меню на телефоне */
+        display: none;
     }
     .bottom-nav {
         display: block;
@@ -315,9 +321,32 @@ input, select {
         font-size: 20px;
     }
     main {
-        padding-bottom: 100px; /* Отступ под меню */
+        padding-bottom: 100px;
     }
     .page-title h1 {
         font-size: 28px;
     }
+}
+
+/* ======================================================= */
+/* --- НОВЫЕ СТИЛИ ДЛЯ 6 ЛАБОРАТОРНОЙ (СЕЛЕКТОРЫ) --- */
+/* ======================================================= */
+
+/* 1. Селектор по ID */
+#main-title {
+    text-transform: uppercase; /* Делает заголовок капсом */
+    letter-spacing: 1px;
+    color: var(--text-dark);
+}
+
+/* 2. Селектор по атрибуту (применяется только к текстовым полям ввода) */
+input[type="text"] {
+    background-color: var(--white);
+    border-left: 5px solid var(--accent-green); /* Добавляет зеленую полоску слева */
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--text-dark);
 }
