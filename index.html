@@ -7,14 +7,19 @@
     <meta name="description" content="CyberTrace — образовательный веб-ресурс для школьников 5-9 классов. Изучай информатику через детективные квесты.">
     <link rel="icon" href="images/logo.png" type="image/png">
     
-    <!-- 1. Подключение внешней таблицы стилей -->
+    <!-- Подключение шрифтов Roboto из Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Внешняя таблица стилей -->
     <link rel="stylesheet" href="style.css">
     
-    <!-- 2. ВНУТРЕННИЕ СТИЛИ (в теге style) -->
+    <!-- ВНУТРЕННИЕ СТИЛИ (для 6 лабы) -->
     <style>
         .page-title p {
             font-style: italic; 
-            color: #8A9600; /* Тёмно-зеленый цвет для подзаголовка */
+            color: #8A9600; 
         }
     </style>
     
@@ -26,7 +31,6 @@
             <img src="images/logo.png" alt="Логотип CyberTrace" width="55" height="55">
             <span>CyberTrace</span>
         </div>
-        <!-- Верхнее меню (видно только на компьютере) -->
         <nav class="main-nav">
             <ul>
                 <li><a href="index.html" class="active">Расследования</a></li>
@@ -42,7 +46,7 @@
 
     <main>
         <section class="page-title">
-            <!-- 3. ДОБАВЛЕН ID для заголовка -->
+            <!-- ID для 6 лабы -->
             <h1 id="main-title">Выбери расследование</h1>
             <p>Нажми на карточку, чтобы открыть дело</p>
         </section>
@@ -57,7 +61,7 @@
                 <p>В лаборатории пропал ключевой алгоритм сортировки...</p>
                 <div class="card-footer">
                     <span class="difficulty">★★★☆☆ · 15 мин</span>
-                    <!-- 4. ДОБАВЛЕН ВСТРОЕННЫЙ СТИЛЬ (inline) для тени кнопки -->
+                    <!-- Встроенный стиль (inline) для 6 лабы -->
                     <a href="lab.html" class="btn btn-primary" style="box-shadow: 0 4px 6px rgba(83, 37, 9, 0.2);">Начать →</a>
                 </div>
             </article>
@@ -94,7 +98,6 @@
         <p>&copy; 2026 CyberTrace. Образовательный проект.</p>
     </footer>
 
-    <!-- Нижнее меню (видно только на телефонах) -->
     <nav class="bottom-nav">
         <ul>
             <li><a href="index.html" class="active"><span class="icon">🔍</span>Дела</a></li>
