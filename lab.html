@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="лаборатория, шифровальщик, алгоритмы, кибербезопасность">
+    <meta name="description" content="Лаборатория CyberTrace — тренируйся расшифровывать коды и собирать алгоритмы.">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <title>CyberTrace | Лаборатория</title>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <!-- Увеличенный логотип -->
+            <img src="images/logo.png" alt="Логотип" width="55" height="55">
+            <span>CyberTrace</span>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Расследования</a></li>
+                <li><a href="lab.html" class="active">Лаборатория</a></li>
+                <li><a href="archive.html">Архив</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile">
+            <!-- Аватар для лаборатории -->
+            <img src="images/avatar_lab.png" alt="Аватар лаборатории" width="40" height="40" style="border-radius: 50%;">
+        </div>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <h1>Лаборатория сыщика</h1>
+            <p>Используй инструменты, чтобы раскрыть дело</p>
+        </section>
+
+        <!-- Боковая панель / Инструменты -->
+        <aside class="lab-tools">
+            <article class="tool-card">
+                <h2>Шифровальщик</h2>
+                <form action="#" method="POST">
+                    <label for="text-input">Текст для шифрования:</label>
+                    <input type="text" id="text-input" placeholder="Введите текст..." required>
+                    
+                    <label for="cipher-select">Выберите шифр:</label>
+                    <select id="cipher-select">
+                        <option value="caesar">Шифр Цезаря</option>
+                        <option value="binary">Бинарный код</option>
+                    </select>
+                    
+                    <button type="submit" class="btn btn-primary">Зашифровать</button>
+                </form>
+            </article>
+
+            <article class="tool-card">
+                <h2>Конструктор алгоритмов</h2>
+                <p>Перетащи блоки в правильном порядке</p>
+                <ul class="algorithm-blocks">
+                    <li>1. Начало</li>
+                    <li>2. Ввод данных</li>
+                    <li class="highlight">3. Перетащи сюда</li>
+                </ul>
+                <button class="btn btn-primary">Проверить</button>
+            </article>
+        </aside>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 CyberTrace. Образовательный проект.</p>
+    </footer>
+</body>
+</html>
