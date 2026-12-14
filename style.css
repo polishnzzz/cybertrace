@@ -204,6 +204,11 @@ img {
     color: var(--white) !important;
 }
 
+/* Кнопка "Запись в отряд" в шапке */
+.btn-register {
+    white-space: nowrap;
+}
+
 /* =========== ТАБЫ BOOTSTRAP =========== */
 .nav-tabs {
     border-bottom-color: var(--border-color);
@@ -390,7 +395,6 @@ select:focus-visible {
         height: 38px;
     }
 
-    /* Скрываем верхние ссылки на телефоне — остаётся лого + аватар в одну строку */
     .cyber-nav-collapse {
         display: none !important;
     }
@@ -398,6 +402,13 @@ select:focus-visible {
     .user-profile img {
         width: 34px;
         height: 34px;
+    }
+
+    /* Компактная кнопка в шапке на телефоне */
+    .btn-register {
+        padding: 6px 10px;
+        font-size: 12px;
+        white-space: nowrap;
     }
 
     .page-title h1 {
@@ -425,7 +436,6 @@ select:focus-visible {
         padding-bottom: 95px !important;
     }
 
-    /* Нижняя навигация как в макете Figma */
     .bottom-nav {
         display: block;
         position: fixed;
