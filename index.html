@@ -7,12 +7,10 @@
     <meta name="description" content="CyberTrace — образовательный веб-ресурс для школьников 5-9 классов. Изучай информатику через детективные квесты.">
     <link rel="icon" href="images/logo.png" type="image/png">
     
-    <!-- Подключение шрифтов Roboto из Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     
-    <!-- Внешняя таблица стилей -->
     <link rel="stylesheet" href="style.css">
     
     <!-- ВНУТРЕННИЕ СТИЛИ (для 6 лабы) -->
@@ -26,42 +24,42 @@
     <title>CyberTrace | Расследования</title>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
     <header class="main-header">
         <div class="logo">
             <img src="images/logo.png" alt="Логотип CyberTrace" width="55" height="55">
             <span>CyberTrace</span>
         </div>
-        <nav class="main-nav">
+        <nav class="main-nav" aria-label="Основная навигация">
             <ul>
-                <li><a href="index.html" class="active">Расследования</a></li>
+                <li><a href="index.html" class="active" aria-current="page">Расследования</a></li>
                 <li><a href="lab.html">Лаборатория</a></li>
                 <li><a href="archive.html">Архив</a></li>
                 <li><a href="profile.html">Профиль</a></li>
             </ul>
         </nav>
         <div class="user-profile">
-            <img src="images/avatar.png" alt="Аватар" width="40" height="40" style="border-radius: 50%;">
+            <img src="images/avatar.png" alt="Аватар пользователя" width="40" height="40">
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="page-title">
-            <!-- ID для 6 лабы -->
             <h1 id="main-title">Выбери расследование</h1>
             <p>Нажми на карточку, чтобы открыть дело</p>
         </section>
 
-        <section class="cases-grid">
+        <section class="cases-grid" aria-label="Список доступных дел">
             <article class="case-card">
                 <div class="card-header">
                     <span class="case-number">Дело №7</span>
-                    <span class="case-status">🔒 Не пройдено</span>
+                    <span class="case-status"><span aria-hidden="true">🔒</span> Не пройдено</span>
                 </div>
                 <h2>Пропавший алгоритм</h2>
                 <p>В лаборатории пропал ключевой алгоритм сортировки...</p>
                 <div class="card-footer">
                     <span class="difficulty">★★★☆☆ · 15 мин</span>
-                    <!-- Встроенный стиль (inline) для 6 лабы -->
                     <a href="lab.html" class="btn btn-primary" style="box-shadow: 0 4px 6px rgba(83, 37, 9, 0.2);">Начать →</a>
                 </div>
             </article>
@@ -69,7 +67,7 @@
             <article class="case-card">
                 <div class="card-header">
                     <span class="case-number">Дело №3</span>
-                    <span class="case-status">✅ Пройдено</span>
+                    <span class="case-status"><span aria-hidden="true">✅</span> Пройдено</span>
                 </div>
                 <h2>Шифр Цезаря</h2>
                 <p>Раскрыто 12.05.2026. Получена улика: Шифр.</p>
@@ -82,7 +80,7 @@
             <article class="case-card">
                 <div class="card-header">
                     <span class="case-number">Дело №8</span>
-                    <span class="case-status">🔒 Не пройдено</span>
+                    <span class="case-status"><span aria-hidden="true">🔒</span> Не пройдено</span>
                 </div>
                 <h2>Тайна бинарного кода</h2>
                 <p>Расшифруй послание из нулей и единиц...</p>
@@ -98,12 +96,12 @@
         <p>&copy; 2026 CyberTrace. Образовательный проект.</p>
     </footer>
 
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" aria-label="Мобильная навигация">
         <ul>
-            <li><a href="index.html" class="active"><span class="icon">🔍</span>Дела</a></li>
-            <li><a href="lab.html"><span class="icon">🧪</span>Лаборатория</a></li>
-            <li><a href="archive.html"><span class="icon">📁</span>Архив</a></li>
-            <li><a href="profile.html"><span class="icon">👤</span>Профиль</a></li>
+            <li><a href="index.html" class="active" aria-current="page"><span class="icon" aria-hidden="true">🔍</span>Дела</a></li>
+            <li><a href="lab.html"><span class="icon" aria-hidden="true">🧪</span>Лаборатория</a></li>
+            <li><a href="archive.html"><span class="icon" aria-hidden="true">📁</span>Архив</a></li>
+            <li><a href="profile.html"><span class="icon" aria-hidden="true">👤</span>Профиль</a></li>
         </ul>
     </nav>
 </body>

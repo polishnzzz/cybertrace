@@ -2,27 +2,60 @@
     --bg-color: #FCFAF5;
     --text-dark: #532509;
     --accent-green: #B1BD0A;
-    --accent-green-dark: #7A8600; /* Темный оттенок для градиента */
+    --accent-green-dark: #667000;
     --text-main: #1B2A4A;
     --border-color: #E5E0D8;
     --white: #FFFFFF;
+}
+
+/* Защита от горизонтальной полоски прокрутки */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Roboto', sans-serif; 
+    font-family: 'Roboto', sans-serif;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 body {
     background-color: var(--bg-color);
     color: var(--text-main);
-    font-weight: 300; /* ExtraLight для текста */
+    font-weight: 300;
 }
 
 h1, h2, h3 {
-    font-weight: 600; /* SemiBold для заголовков */
+    font-weight: 600;
+}
+
+/* Доступность: ссылка "перейти к контенту" */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background: var(--text-dark);
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 8px;
+    z-index: 2000;
+    text-decoration: none;
+    font-weight: 500;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: 10px;
 }
 
 /* =========== ШАПКА =========== */
@@ -31,8 +64,10 @@ h1, h2, h3 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 40px;
-    height: 80px;
+    padding: 10px 40px;
+    min-height: 80px;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .logo {
@@ -42,26 +77,46 @@ h1, h2, h3 {
     font-weight: 700;
     font-size: 22px;
     gap: 10px;
+    min-width: 0;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.main-nav {
+    min-width: 0;
 }
 
 .main-nav ul {
     display: flex;
     list-style: none;
     gap: 30px;
+    align-items: center;
 }
 
 .main-nav a {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
     font-size: 16px;
     font-weight: 400;
     transition: color 0.3s;
     padding-bottom: 5px;
+    display: inline-block;
 }
 
 .main-nav a:hover, .main-nav a.active {
     color: var(--accent-green);
     border-bottom: 3px solid var(--accent-green);
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: block;
 }
 
 /* =========== КОНТЕНТ =========== */
@@ -81,17 +136,17 @@ main {
 
 .page-title p {
     color: var(--text-main);
-    opacity: 0.6;
+    opacity: 0.7;
     margin-bottom: 40px;
 }
 
 .cases-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
 
-/* =========== КАРТОЧКИ (по UI Kit) =========== */
+/* =========== КАРТОЧКИ =========== */
 .case-card {
     background-color: var(--white);
     border: 1px solid var(--border-color);
@@ -99,7 +154,8 @@ main {
     padding: 24px;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 12px rgba(83, 37, 9, 0.05); 
+    min-width: 0;
+    box-shadow: 0 4px 12px rgba(83, 37, 9, 0.05);
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -111,10 +167,11 @@ main {
 .card-header {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
     font-size: 13px;
     margin-bottom: 15px;
     color: var(--text-main);
-    opacity: 0.6;
+    opacity: 0.75;
 }
 
 .case-card h2 {
@@ -136,15 +193,17 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .difficulty {
-    color: var(--accent-green);
+    color: var(--accent-green-dark);
     font-weight: 500;
     font-size: 14px;
 }
 
-/* =========== КНОПКИ С ГРАДИЕНТОМ =========== */
+/* =========== КНОПКИ =========== */
 .btn {
     padding: 10px 20px;
     border-radius: 12px;
@@ -155,10 +214,10 @@ main {
     border: none;
     cursor: pointer;
     text-align: center;
+    display: inline-block;
 }
 
 .btn-primary {
-    /* Градиент как в твоем Figma */
     background: linear-gradient(135deg, #B1BD0A 0%, #7A8600 100%);
     color: var(--white);
 }
@@ -177,7 +236,7 @@ main {
 /* =========== ЛАБОРАТОРИЯ =========== */
 .lab-tools {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -186,6 +245,7 @@ main {
     border: 1px solid var(--border-color);
     border-radius: 16px;
     padding: 24px;
+    min-width: 0;
     box-shadow: 0 4px 12px rgba(83, 37, 9, 0.05);
 }
 
@@ -194,10 +254,20 @@ main {
     margin-bottom: 20px;
 }
 
+.tool-card p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
 form {
     display: flex;
     flex-direction: column;
     gap: 15px;
+}
+
+label {
+    font-weight: 500;
+    color: var(--text-dark);
 }
 
 input, select {
@@ -208,6 +278,7 @@ input, select {
     background-color: var(--white);
     color: var(--text-main);
     font-family: 'Roboto', sans-serif;
+    width: 100%;
 }
 
 input:focus, select:focus {
@@ -230,11 +301,12 @@ input:focus, select:focus {
     border: 1px solid var(--border-color);
     font-weight: 500;
     color: var(--text-dark);
+    width: 100%;
 }
 
 .algorithm-blocks li.highlight {
     border: 2px dashed var(--accent-green);
-    color: var(--accent-green);
+    color: var(--accent-green-dark);
     background-color: transparent;
 }
 
@@ -250,7 +322,13 @@ input:focus, select:focus {
     border: 1px solid var(--border-color);
     border-radius: 16px;
     padding: 24px;
+    min-width: 0;
     box-shadow: 0 4px 12px rgba(83, 37, 9, 0.05);
+}
+
+.archive-item p {
+    line-height: 1.5;
+    margin-bottom: 10px;
 }
 
 .archive-item figcaption {
@@ -263,7 +341,7 @@ input:focus, select:focus {
 .archive-item .meta {
     font-size: 14px;
     color: var(--text-main);
-    opacity: 0.6;
+    opacity: 0.7;
     margin: 15px 0;
 }
 
@@ -274,40 +352,220 @@ input:focus, select:focus {
 
 .main-footer {
     text-align: center;
-    padding: 40px;
+    padding: 40px 20px;
     color: var(--text-main);
-    opacity: 0.5;
+    opacity: 0.6;
 }
 
 .bottom-nav {
-    display: none; 
+    display: none;
 }
 
-/* =========== АДАПТИВ =========== */
+/* ======================================================= */
+/* ====== ЭФФЕКТ ПОЯВЛЕНИЯ БЛОКОВ + ДОСТУПНОСТЬ ========== */
+/* ======================================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.case-card, .tool-card, .archive-item {
+    animation: fadeIn 0.7s ease-out both;
+}
+
+.case-card:nth-child(2), .archive-item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.case-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+/* Видимый фокус для клавиатуры */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--accent-green);
+    outline-offset: 3px;
+}
+
+/* Уважение к настройкам пользователя (отключение анимаций) */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ======================================================= */
+/* =========== АДАПТИВ (МЕДИАЗАПРОСЫ) =================== */
+/* ======================================================= */
+
+/* --- ПЛАНШЕТЫ (до 992px) --- */
 @media (max-width: 992px) {
-    .cases-grid, .lab-tools { grid-template-columns: repeat(2, 1fr); }
+    .main-header {
+        padding: 12px 20px;
+        gap: 12px;
+    }
+
+    /* Список навигации в колонку, а не в строку */
+    .main-nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .main-nav a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .cases-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lab-tools {
+        grid-template-columns: 1fr;
+    }
+
+    /* Заголовок меньше и по центру */
+    .page-title h1 {
+        font-size: 26px;
+        text-align: center;
+    }
+
+    .page-title p {
+        text-align: center;
+        width: 100%;
+    }
+
+    /* Изображение компактнее и по центру */
+    .logo img,
+    .user-profile img {
+        margin: 0 auto;
+    }
 }
 
-@media (max-width: 600px) {
-    .cases-grid, .lab-tools { grid-template-columns: 1fr; }
-    .main-header { padding: 0 20px; height: 70px; }
-    .logo span { font-size: 18px; }
-    .main-nav { display: none; }
+/* --- МОБИЛЬНЫЕ И УЗКИЕ ПЛАНШЕТЫ (до 768px) --- */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 15px;
+        height: auto;
+    }
+
+    .logo {
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .logo img {
+        width: 42px;
+        height: 42px;
+        max-width: 70%;
+        margin: 0 auto;
+    }
+
+    .user-profile img {
+        width: 36px;
+        height: 36px;
+        margin: 0 auto;
+    }
+
+    /* Параграфы и ссылки на 100% ширины */
+    p, a {
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+        display: block;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+    }
+
+    .case-card, .tool-card, .archive-item {
+        padding: 18px;
+    }
+
+    .case-card h2 {
+        font-size: 21px;
+        text-align: center;
+    }
+
+    .card-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .archive-item figcaption {
+        font-size: 18px;
+        text-align: center;
+    }
+}
+
+/* --- ТЕЛЕФОНЫ (до 576px) --- */
+@media (max-width: 576px) {
+    .cases-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    /* Заголовок еще меньше и по центру */
+    .page-title h1 {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    main {
+        padding: 25px 15px 95px 15px;
+    }
+
+    /* Нижняя мобильная навигация как в макете Figma */
     .bottom-nav {
         display: block;
         position: fixed;
-        bottom: 0; left: 0; width: 100%;
+        bottom: 0;
+        left: 0;
+        width: 100%;
         background-color: var(--white);
         border-top: 1px solid var(--border-color);
         z-index: 1000;
-        padding-bottom: 10px;
+        padding-bottom: 6px;
+        box-shadow: 0 -2px 10px rgba(83, 37, 9, 0.06);
     }
+
     .bottom-nav ul {
         display: flex;
         justify-content: space-around;
         list-style: none;
-        padding: 10px 0 5px 0;
+        padding: 8px 0 4px 0;
+        width: 100%;
     }
+
     .bottom-nav a {
         text-decoration: none;
         color: var(--text-main);
@@ -315,17 +573,20 @@ input:focus, select:focus {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 5px;
-        opacity: 0.5;
+        gap: 4px;
+        opacity: 0.75;
+        width: auto;
     }
+
     .bottom-nav a.active {
-        color: var(--accent-green);
+        color: var(--accent-green-dark);
         opacity: 1;
         font-weight: 700;
     }
-    .bottom-nav .icon { font-size: 20px; }
-    main { padding-bottom: 100px; }
-    .page-title h1 { font-size: 28px; }
+
+    .bottom-nav .icon {
+        font-size: 20px;
+    }
 }
 
 /* ======================================================= */
@@ -333,14 +594,14 @@ input:focus, select:focus {
 /* ======================================================= */
 
 #main-title {
-    text-transform: uppercase; 
+    text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--text-dark);
 }
 
 input[type="text"] {
     background-color: var(--white);
-    border-left: 5px solid var(--accent-green); 
+    border-left: 5px solid var(--accent-green);
 }
 
 input[type="text"]:focus {

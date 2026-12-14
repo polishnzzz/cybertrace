@@ -7,7 +7,6 @@
     <meta name="description" content="Архив решений других сыщиков на платформе CyberTrace.">
     <link rel="icon" href="images/logo.png" type="image/png">
     
-    <!-- Подключение шрифтов -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -16,31 +15,33 @@
     <title>CyberTrace | Архив</title>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
     <header class="main-header">
         <div class="logo">
-            <img src="images/logo.png" alt="Логотип" width="55" height="55">
+            <img src="images/logo.png" alt="Логотип CyberTrace" width="55" height="55">
             <span>CyberTrace</span>
         </div>
-        <nav class="main-nav">
+        <nav class="main-nav" aria-label="Основная навигация">
             <ul>
                 <li><a href="index.html">Расследования</a></li>
                 <li><a href="lab.html">Лаборатория</a></li>
-                <li><a href="archive.html" class="active">Архив</a></li>
+                <li><a href="archive.html" class="active" aria-current="page">Архив</a></li>
                 <li><a href="profile.html">Профиль</a></li>
             </ul>
         </nav>
         <div class="user-profile">
-            <img src="images/avatar_archive.png" alt="Аватар" width="40" height="40" style="border-radius: 50%;">
+            <img src="images/avatar_archive.png" alt="Аватар пользователя" width="40" height="40">
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="page-title">
             <h1>Архив раскрытых дел</h1>
             <p>Посмотри, как другие сыщики справились с заданиями</p>
         </section>
 
-        <section class="archive-list">
+        <section class="archive-list" aria-label="Список решений из архива">
             <article class="archive-item">
                 <figure>
                     <figcaption>Дело №7: Пропавший алгоритм</figcaption>
@@ -48,8 +49,8 @@
                 <p><strong>Версия сыщика:</strong> "Я использовал таблицу ASCII и перевел двоичный код в текст."</p>
                 <p class="meta">Детектив_Кот · 12.05.2026</p>
                 <div class="actions">
-                    <button class="btn btn-secondary">❤ 24</button>
-                    <button class="btn btn-secondary">💬 5</button>
+                    <button type="button" class="btn btn-secondary" aria-label="Нравится, 24 отметки"><span aria-hidden="true">❤</span> 24</button>
+                    <button type="button" class="btn btn-secondary" aria-label="Комментарии, 5 штук"><span aria-hidden="true">💬</span> 5</button>
                 </div>
             </article>
 
@@ -60,8 +61,8 @@
                 <p><strong>Версия сыщика:</strong> "Ключ оказался равен 5. Сдвинул каждую букву на 5 назад."</p>
                 <p class="meta">Шерлок_Холмс · 10.05.2026</p>
                 <div class="actions">
-                    <button class="btn btn-secondary">❤ 15</button>
-                    <button class="btn btn-secondary">💬 2</button>
+                    <button type="button" class="btn btn-secondary" aria-label="Нравится, 15 отметок"><span aria-hidden="true">❤</span> 15</button>
+                    <button type="button" class="btn btn-secondary" aria-label="Комментарии, 2 штуки"><span aria-hidden="true">💬</span> 2</button>
                 </div>
             </article>
         </section>
@@ -71,12 +72,12 @@
         <p>&copy; 2026 CyberTrace. Образовательный проект.</p>
     </footer>
 
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" aria-label="Мобильная навигация">
         <ul>
-            <li><a href="index.html"><span class="icon">🔍</span>Дела</a></li>
-            <li><a href="lab.html"><span class="icon">🧪</span>Лаборатория</a></li>
-            <li><a href="archive.html" class="active"><span class="icon">📁</span>Архив</a></li>
-            <li><a href="profile.html"><span class="icon">👤</span>Профиль</a></li>
+            <li><a href="index.html"><span class="icon" aria-hidden="true">🔍</span>Дела</a></li>
+            <li><a href="lab.html"><span class="icon" aria-hidden="true">🧪</span>Лаборатория</a></li>
+            <li><a href="archive.html" class="active" aria-current="page"><span class="icon" aria-hidden="true">📁</span>Архив</a></li>
+            <li><a href="profile.html"><span class="icon" aria-hidden="true">👤</span>Профиль</a></li>
         </ul>
     </nav>
 </body>
