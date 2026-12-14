@@ -7,7 +7,6 @@
     --border-color: #E5E0D8;
     --white: #FFFFFF;
 
-    /* Переопределение переменных Bootstrap под палитру Figma */
     --bs-primary: #7A8600;
     --bs-secondary: #532509;
     --bs-body-bg: #FCFAF5;
@@ -16,7 +15,6 @@
     --bs-font-sans-serif: 'Roboto', sans-serif;
 }
 
-/* Защита от горизонтальной полоски прокрутки */
 html, body {
     margin: 0;
     padding: 0;
@@ -41,7 +39,6 @@ img {
     height: auto;
 }
 
-/* Доступность: ссылка "перейти к контенту" */
 .skip-link {
     position: absolute;
     top: -100px;
@@ -66,16 +63,35 @@ img {
     min-height: 80px;
 }
 
+.cyber-navbar .container {
+    flex-wrap: nowrap;
+    gap: 15px;
+}
+
 .cyber-navbar .logo {
     color: var(--white);
     font-weight: 700;
     font-size: 22px;
+    flex-shrink: 0;
 }
 
 .cyber-navbar .logo img {
     width: 55px;
     height: 55px;
     object-fit: contain;
+}
+
+.cyber-nav-collapse {
+    display: flex;
+    flex-grow: 1;
+    justify-content: center;
+    min-width: 0;
+}
+
+.cyber-nav-collapse .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
 }
 
 .cyber-navbar .nav-link {
@@ -91,6 +107,10 @@ img {
 .cyber-navbar .nav-link.active {
     color: var(--accent-green) !important;
     border-bottom: 3px solid var(--accent-green);
+}
+
+.user-profile {
+    flex-shrink: 0;
 }
 
 .user-profile img {
@@ -229,7 +249,6 @@ img {
     font-weight: 500;
 }
 
-/* Конструктор алгоритмов */
 .algorithm-blocks .list-group-item {
     background-color: #FFF6ED;
     border: 1px solid var(--border-color);
@@ -245,14 +264,12 @@ img {
     background-color: transparent;
 }
 
-/* Архив */
 .archive-item .meta {
     font-size: 14px;
     color: var(--text-main);
     opacity: 0.7;
 }
 
-/* Модальные окна */
 .cyber-modal {
     border-radius: 16px;
     border: 1px solid var(--border-color);
@@ -270,13 +287,11 @@ img {
     border-top-color: var(--border-color);
 }
 
-/* Футер */
 .main-footer {
     color: var(--text-main);
     opacity: 0.6;
 }
 
-/* Нижнее меню по умолчанию скрыто на ПК */
 .bottom-nav {
     display: none;
 }
@@ -324,6 +339,10 @@ select:focus-visible {
 /* ======================================================= */
 
 @media (max-width: 991.98px) {
+    .cyber-navbar {
+        padding: 0;
+    }
+
     .cyber-navbar .logo {
         font-size: 19px;
     }
@@ -331,6 +350,14 @@ select:focus-visible {
     .cyber-navbar .logo img {
         width: 45px;
         height: 45px;
+    }
+
+    .cyber-nav-collapse .navbar-nav {
+        gap: 14px;
+    }
+
+    .cyber-navbar .nav-link {
+        font-size: 14px;
     }
 
     .page-title h1 {
@@ -349,6 +376,11 @@ select:focus-visible {
         min-height: 64px;
     }
 
+    .cyber-navbar .container {
+        height: 64px;
+        padding: 0 16px;
+    }
+
     .cyber-navbar .logo {
         font-size: 18px;
     }
@@ -356,6 +388,11 @@ select:focus-visible {
     .cyber-navbar .logo img {
         width: 38px;
         height: 38px;
+    }
+
+    /* Скрываем верхние ссылки на телефоне — остаётся лого + аватар в одну строку */
+    .cyber-nav-collapse {
+        display: none !important;
     }
 
     .user-profile img {
@@ -372,7 +409,6 @@ select:focus-visible {
         text-align: center;
     }
 
-    /* Списки/футеры карточек в колонку на узком экране */
     .card-footer,
     .actions {
         flex-direction: column;
@@ -383,12 +419,6 @@ select:focus-visible {
     .actions .btn {
         width: 100%;
         display: block;
-    }
-
-    .case-card,
-    .tool-card,
-    .archive-item {
-        padding: 0;
     }
 
     main {
