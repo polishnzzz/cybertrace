@@ -6,70 +6,88 @@
     <meta name="keywords" content="архив, решения, сыщики, кибербезопасность">
     <meta name="description" content="Архив решений других сыщиков на платформе CyberTrace.">
     <link rel="icon" href="images/logo.png" type="image/png">
-    
+
+    <!-- Bootstrap 5.3 CSS (minified CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="style.css">
     <title>CyberTrace | Архив</title>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
 
-    <header class="main-header">
-        <div class="logo">
-            <img src="images/logo.png" alt="Логотип CyberTrace" width="55" height="55">
-            <span>CyberTrace</span>
-        </div>
-        <nav class="main-nav" aria-label="Основная навигация">
-            <ul>
-                <li><a href="index.html">Расследования</a></li>
-                <li><a href="lab.html">Лаборатория</a></li>
-                <li><a href="archive.html" class="active" aria-current="page">Архив</a></li>
-                <li><a href="profile.html">Профиль</a></li>
-            </ul>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark cyber-navbar" aria-label="Основная навигация">
+            <div class="container">
+                <a class="navbar-brand logo d-flex align-items-center gap-2" href="index.html">
+                    <img src="images/logo.png" alt="Логотип CyberTrace" width="55" height="55">
+                    <span>CyberTrace</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Переключить навигацию">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Расследования</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lab.html">Лаборатория</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="archive.html">Архив</a></li>
+                        <li class="nav-item"><a class="nav-link" href="profile.html">Профиль</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="profile.html" class="user-profile">
+                            <img src="images/avatar_archive.png" alt="Аватар пользователя" width="40" height="40">
+                        </a>
+                    </div>
+                </div>
+            </div>
         </nav>
-        <div class="user-profile">
-            <img src="images/avatar_archive.png" alt="Аватар пользователя" width="40" height="40">
-        </div>
     </header>
 
-    <main id="main-content">
-        <section class="page-title">
-            <h1>Архив раскрытых дел</h1>
-            <p>Посмотри, как другие сыщики справились с заданиями</p>
+    <main id="main-content" class="container py-4 py-lg-5">
+        <section class="page-title mb-4">
+            <h1 class="mb-2">Архив раскрытых дел</h1>
+            <p class="mb-3">Посмотри, как другие сыщики справились с заданиями</p>
         </section>
 
-        <section class="archive-list" aria-label="Список решений из архива">
-            <article class="archive-item">
-                <figure>
-                    <figcaption>Дело №7: Пропавший алгоритм</figcaption>
-                </figure>
-                <p><strong>Версия сыщика:</strong> "Я использовал таблицу ASCII и перевел двоичный код в текст."</p>
-                <p class="meta">Детектив_Кот · 12.05.2026</p>
-                <div class="actions">
-                    <button type="button" class="btn btn-secondary" aria-label="Нравится, 24 отметки"><span aria-hidden="true">❤</span> 24</button>
-                    <button type="button" class="btn btn-secondary" aria-label="Комментарии, 5 штук"><span aria-hidden="true">💬</span> 5</button>
-                </div>
-            </article>
+        <section class="row g-4 archive-list" aria-label="Список решений из архива">
+            <div class="col-12">
+                <article class="card archive-item">
+                    <div class="card-body">
+                        <h2 class="h5 text-dark mb-2">Дело №7: Пропавший алгоритм</h2>
+                        <p class="mb-2"><strong>Версия сыщика:</strong> "Я использовал таблицу ASCII и перевел двоичный код в текст."</p>
+                        <p class="meta mb-3">Детектив_Кот · 12.05.2026</p>
+                        <div class="d-flex flex-wrap gap-2 actions">
+                            <button type="button" class="btn btn-secondary" aria-label="Нравится, 24 отметки"><span aria-hidden="true">❤</span> 24</button>
+                            <button type="button" class="btn btn-secondary" aria-label="Комментарии, 5 штук"><span aria-hidden="true">💬</span> 5</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
 
-            <article class="archive-item">
-                <figure>
-                    <figcaption>Дело №3: Шифр Цезаря</figcaption>
-                </figure>
-                <p><strong>Версия сыщика:</strong> "Ключ оказался равен 5. Сдвинул каждую букву на 5 назад."</p>
-                <p class="meta">Шерлок_Холмс · 10.05.2026</p>
-                <div class="actions">
-                    <button type="button" class="btn btn-secondary" aria-label="Нравится, 15 отметок"><span aria-hidden="true">❤</span> 15</button>
-                    <button type="button" class="btn btn-secondary" aria-label="Комментарии, 2 штуки"><span aria-hidden="true">💬</span> 2</button>
-                </div>
-            </article>
+            <div class="col-12">
+                <article class="card archive-item">
+                    <div class="card-body">
+                        <h2 class="h5 text-dark mb-2">Дело №3: Шифр Цезаря</h2>
+                        <p class="mb-2"><strong>Версия сыщика:</strong> "Ключ оказался равен 5. Сдвинул каждую букву на 5 назад."</p>
+                        <p class="meta mb-3">Шерлок_Холмс · 10.05.2026</p>
+                        <div class="d-flex flex-wrap gap-2 actions">
+                            <button type="button" class="btn btn-secondary" aria-label="Нравится, 15 отметок"><span aria-hidden="true">❤</span> 15</button>
+                            <button type="button" class="btn btn-secondary" aria-label="Комментарии, 2 штуки"><span aria-hidden="true">💬</span> 2</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
 
-    <footer class="main-footer">
-        <p>&copy; 2026 CyberTrace. Образовательный проект.</p>
+    <footer class="main-footer container text-center py-4">
+        <p class="mb-0">&copy; 2026 CyberTrace. Образовательный проект.</p>
     </footer>
 
     <nav class="bottom-nav" aria-label="Мобильная навигация">
@@ -80,5 +98,7 @@
             <li><a href="profile.html"><span class="icon" aria-hidden="true">👤</span>Профиль</a></li>
         </ul>
     </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

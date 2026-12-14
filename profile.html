@@ -6,59 +6,121 @@
     <meta name="keywords" content="профиль, сыщик, прогресс, улики, кибербезопасность">
     <meta name="description" content="Профиль сыщика на платформе CyberTrace.">
     <link rel="icon" href="images/logo.png" type="image/png">
-    
+
+    <!-- Bootstrap 5.3 CSS (minified CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="style.css">
     <title>CyberTrace | Профиль</title>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
 
-    <header class="main-header">
-        <div class="logo">
-            <img src="images/logo.png" alt="Логотип CyberTrace" width="55" height="55">
-            <span>CyberTrace</span>
-        </div>
-        <nav class="main-nav" aria-label="Основная навигация">
-            <ul>
-                <li><a href="index.html">Расследования</a></li>
-                <li><a href="lab.html">Лаборатория</a></li>
-                <li><a href="archive.html">Архив</a></li>
-                <li><a href="profile.html" class="active" aria-current="page">Профиль</a></li>
-            </ul>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark cyber-navbar" aria-label="Основная навигация">
+            <div class="container">
+                <a class="navbar-brand logo d-flex align-items-center gap-2" href="index.html">
+                    <img src="images/logo.png" alt="Логотип CyberTrace" width="55" height="55">
+                    <span>CyberTrace</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Переключить навигацию">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Расследования</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lab.html">Лаборатория</a></li>
+                        <li class="nav-item"><a class="nav-link" href="archive.html">Архив</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="profile.html">Профиль</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-sm btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            Запись в отряд
+                        </button>
+                        <a href="profile.html" class="user-profile">
+                            <img src="images/avatar.png" alt="Аватар пользователя" width="40" height="40">
+                        </a>
+                    </div>
+                </div>
+            </div>
         </nav>
-        <div class="user-profile">
-            <img src="images/avatar.png" alt="Аватар пользователя" width="40" height="40">
-        </div>
     </header>
 
-    <main id="main-content">
-        <section class="page-title">
-            <h1>Мой жетон сыщика</h1>
-            <p>Детектив Иванова · Звание: Детектив</p>
+    <main id="main-content" class="container py-4 py-lg-5">
+        <section class="page-title mb-4">
+            <h1 class="mb-2">Мой жетон сыщика</h1>
+            <p class="mb-3">Детектив Иванова · Звание: Детектив</p>
         </section>
 
-        <section class="cases-grid" aria-label="Статистика профиля">
-            <article class="case-card">
-                <h2>Мой прогресс</h2>
-                <p>Раскрыто дел: 7 из 12</p>
-                <div class="card-footer">
-                    <span class="difficulty">58% завершено</span>
-                </div>
-            </article>
-            <article class="case-card">
-                <h2>Мои улики</h2>
-                <p>Собрано 5 улик: <span aria-hidden="true">🔍</span> Шифр, <span aria-hidden="true">🧩</span> Алгоритм, <span aria-hidden="true">🛡</span> Безопасность...</p>
-            </article>
+        <section class="row g-4" aria-label="Статистика профиля">
+            <div class="col-12 col-md-6">
+                <article class="card case-card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h2 class="h4 mb-2">Мой прогресс</h2>
+                        <p class="mb-3">Раскрыто дел: 7 из 12</p>
+                        <div class="progress mb-2" role="progressbar" aria-label="Прогресс раскрытия дел" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar cyber-progress" style="width: 58%">58%</div>
+                        </div>
+                        <span class="difficulty mt-auto">58% завершено</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <article class="card case-card h-100">
+                    <div class="card-body">
+                        <h2 class="h4 mb-2">Мои улики</h2>
+                        <p class="mb-0">Собрано 5 улик: <span aria-hidden="true">🔍</span> Шифр, <span aria-hidden="true">🧩</span> Алгоритм, <span aria-hidden="true">🛡</span> Безопасность...</p>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
 
-    <footer class="main-footer">
-        <p>&copy; 2026 CyberTrace. Образовательный проект.</p>
+    <footer class="main-footer container text-center py-4">
+        <p class="mb-0">&copy; 2026 CyberTrace. Образовательный проект.</p>
     </footer>
+
+    <!-- Модалка записи / обратной связи -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content cyber-modal">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="registerModalLabel">Запись в отряд CyberTrace</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <form action="#" method="POST">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="reg-name" class="form-label">ФИО</label>
+                            <input type="text" class="form-control" id="reg-name" placeholder="Иванова Анна" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reg-grade" class="form-label">Класс</label>
+                            <select id="reg-grade" class="form-select">
+                                <option>5–7 класс</option>
+                                <option>8–9 класс</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reg-email" class="form-label">Электронная почта</label>
+                            <input type="email" class="form-control" id="reg-email" placeholder="mail@example.com" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Записаться</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <nav class="bottom-nav" aria-label="Мобильная навигация">
         <ul>
@@ -68,5 +130,7 @@
             <li><a href="profile.html" class="active" aria-current="page"><span class="icon" aria-hidden="true">👤</span>Профиль</a></li>
         </ul>
     </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

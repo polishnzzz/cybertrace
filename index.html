@@ -6,96 +6,258 @@
     <meta name="keywords" content="кибербезопасность, информатика, квесты, шифры, алгоритмы, школа">
     <meta name="description" content="CyberTrace — образовательный веб-ресурс для школьников 5-9 классов. Изучай информатику через детективные квесты.">
     <link rel="icon" href="images/logo.png" type="image/png">
-    
+
+    <!-- Bootstrap 5.3 CSS (minified CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Шрифты Roboto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
+
+    <!-- Свои стили поверх Bootstrap -->
     <link rel="stylesheet" href="style.css">
-    
+
     <!-- ВНУТРЕННИЕ СТИЛИ (для 6 лабы) -->
     <style>
         .page-title p {
-            font-style: italic; 
-            color: #8A9600; 
+            font-style: italic;
+            color: #8A9600;
         }
     </style>
-    
+
     <title>CyberTrace | Расследования</title>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
 
-    <header class="main-header">
-        <div class="logo">
-            <img src="images/logo.png" alt="Логотип CyberTrace" width="55" height="55">
-            <span>CyberTrace</span>
-        </div>
-        <nav class="main-nav" aria-label="Основная навигация">
-            <ul>
-                <li><a href="index.html" class="active" aria-current="page">Расследования</a></li>
-                <li><a href="lab.html">Лаборатория</a></li>
-                <li><a href="archive.html">Архив</a></li>
-                <li><a href="profile.html">Профиль</a></li>
-            </ul>
+    <!-- NAVBAR BOOTSTRAP -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark cyber-navbar" aria-label="Основная навигация">
+            <div class="container">
+                <a class="navbar-brand logo d-flex align-items-center gap-2" href="index.html">
+                    <img src="images/logo.png" alt="Логотип CyberTrace" width="55" height="55">
+                    <span>CyberTrace</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Переключить навигацию">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Расследования</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="lab.html">Лаборатория</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="archive.html">Архив</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="profile.html">Профиль</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                            Связь с наставником
+                        </button>
+                        <a href="profile.html" class="user-profile">
+                            <img src="images/avatar.png" alt="Аватар пользователя" width="40" height="40">
+                        </a>
+                    </div>
+                </div>
+            </div>
         </nav>
-        <div class="user-profile">
-            <img src="images/avatar.png" alt="Аватар пользователя" width="40" height="40">
-        </div>
     </header>
 
-    <main id="main-content">
-        <section class="page-title">
-            <h1 id="main-title">Выбери расследование</h1>
-            <p>Нажми на карточку, чтобы открыть дело</p>
+    <main id="main-content" class="container py-4 py-lg-5">
+        <section class="page-title mb-4">
+            <h1 id="main-title" class="mb-2">Выбери расследование</h1>
+            <p class="mb-3">Нажми на карточку, чтобы открыть дело</p>
         </section>
 
-        <section class="cases-grid" aria-label="Список доступных дел">
-            <article class="case-card">
-                <div class="card-header">
-                    <span class="case-number">Дело №7</span>
-                    <span class="case-status"><span aria-hidden="true">🔒</span> Не пройдено</span>
-                </div>
-                <h2>Пропавший алгоритм</h2>
-                <p>В лаборатории пропал ключевой алгоритм сортировки...</p>
-                <div class="card-footer">
-                    <span class="difficulty">★★★☆☆ · 15 мин</span>
-                    <a href="lab.html" class="btn btn-primary" style="box-shadow: 0 4px 6px rgba(83, 37, 9, 0.2);">Начать →</a>
-                </div>
-            </article>
+        <!-- ТАБЫ BOOTSTRAP -->
+        <ul class="nav nav-tabs mb-4" id="casesTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#tab-all" type="button" role="tab" aria-controls="tab-all" aria-selected="true">
+                    Все дела
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="junior-tab" data-bs-toggle="tab" data-bs-target="#tab-junior" type="button" role="tab" aria-controls="tab-junior" aria-selected="false">
+                    5–7 классы
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="senior-tab" data-bs-toggle="tab" data-bs-target="#tab-senior" type="button" role="tab" aria-controls="tab-senior" aria-selected="false">
+                    8–9 классы
+                </button>
+            </li>
+        </ul>
 
-            <article class="case-card">
-                <div class="card-header">
-                    <span class="case-number">Дело №3</span>
-                    <span class="case-status"><span aria-hidden="true">✅</span> Пройдено</span>
-                </div>
-                <h2>Шифр Цезаря</h2>
-                <p>Раскрыто 12.05.2026. Получена улика: Шифр.</p>
-                <div class="card-footer">
-                    <span class="difficulty">★★★★★ · 10 мин</span>
-                    <a href="#" class="btn btn-secondary">Повторить</a>
-                </div>
-            </article>
+        <div class="tab-content" id="casesTabContent">
+            <!-- Вкладка 1: Все дела -->
+            <div class="tab-pane fade show active" id="tab-all" role="tabpanel" aria-labelledby="all-tab">
+                <section class="row g-4" aria-label="Список доступных дел">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="card case-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div class="card-header d-flex justify-content-between align-items-center bg-transparent border-0 p-0 mb-2">
+                                    <span class="case-number">Дело №7</span>
+                                    <span class="case-status"><span aria-hidden="true">🔒</span> Не пройдено</span>
+                                </div>
+                                <h2 class="card-title h4">Пропавший алгоритм</h2>
+                                <p class="card-text flex-grow-1">В лаборатории пропал ключевой алгоритм сортировки...</p>
+                                <div class="card-footer bg-transparent border-0 p-0 mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <span class="difficulty">★★★☆☆ · 15 мин</span>
+                                    <a href="lab.html" class="btn btn-primary" style="box-shadow: 0 4px 6px rgba(83, 37, 9, 0.2);">Начать →</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
 
-            <article class="case-card">
-                <div class="card-header">
-                    <span class="case-number">Дело №8</span>
-                    <span class="case-status"><span aria-hidden="true">🔒</span> Не пройдено</span>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="card case-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div class="card-header d-flex justify-content-between align-items-center bg-transparent border-0 p-0 mb-2">
+                                    <span class="case-number">Дело №3</span>
+                                    <span class="case-status"><span aria-hidden="true">✅</span> Пройдено</span>
+                                </div>
+                                <h2 class="card-title h4">Шифр Цезаря</h2>
+                                <p class="card-text flex-grow-1">Раскрыто 12.05.2026. Получена улика: Шифр.</p>
+                                <div class="card-footer bg-transparent border-0 p-0 mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <span class="difficulty">★★★★★ · 10 мин</span>
+                                    <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#caseModal">Повторить</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="card case-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div class="card-header d-flex justify-content-between align-items-center bg-transparent border-0 p-0 mb-2">
+                                    <span class="case-number">Дело №8</span>
+                                    <span class="case-status"><span aria-hidden="true">🔒</span> Не пройдено</span>
+                                </div>
+                                <h2 class="card-title h4">Тайна бинарного кода</h2>
+                                <p class="card-text flex-grow-1">Расшифруй послание из нулей и единиц...</p>
+                                <div class="card-footer bg-transparent border-0 p-0 mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <span class="difficulty">★★★★☆ · 20 мин</span>
+                                    <a href="#" class="btn btn-primary">Начать →</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Вкладка 2: 5-7 классы -->
+            <div class="tab-pane fade" id="tab-junior" role="tabpanel" aria-labelledby="junior-tab">
+                <div class="alert alert-success cyber-alert" role="alert">
+                    <strong>Для 5–7 классов:</strong> рекомендуем начать с «Шифра Цезаря» и «Тайны бинарного кода».
                 </div>
-                <h2>Тайна бинарного кода</h2>
-                <p>Расшифруй послание из нулей и единиц...</p>
-                <div class="card-footer">
-                    <span class="difficulty">★★★★☆ · 20 мин</span>
-                    <a href="#" class="btn btn-primary">Начать →</a>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6">
+                        <article class="card case-card h-100">
+                            <div class="card-body">
+                                <h2 class="h5">Шифр Цезаря</h2>
+                                <p>Базовый шифр замены для знакомства с кодированием.</p>
+                                <button type="button" class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#caseModal">Подробнее</button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <article class="card case-card h-100">
+                            <div class="card-body">
+                                <h2 class="h5">Тайна бинарного кода</h2>
+                                <p>Перевод чисел из двоичной системы в текст.</p>
+                                <a href="#" class="btn btn-primary w-100">Начать →</a>
+                            </div>
+                        </article>
+                    </div>
                 </div>
-            </article>
-        </section>
+            </div>
+
+            <!-- Вкладка 3: 8-9 классы -->
+            <div class="tab-pane fade" id="tab-senior" role="tabpanel" aria-labelledby="senior-tab">
+                <div class="alert alert-warning cyber-alert" role="alert">
+                    <strong>Для 8–9 классов:</strong> попробуй свои силы в «Пропавшем алгоритме».
+                </div>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6">
+                        <article class="card case-card h-100">
+                            <div class="card-body">
+                                <h2 class="h5">Пропавший алгоритм</h2>
+                                <p>Восстанови последовательность сортировки данных.</p>
+                                <a href="lab.html" class="btn btn-primary w-100">В лабораторию →</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
 
-    <footer class="main-footer">
-        <p>&copy; 2026 CyberTrace. Образовательный проект.</p>
+    <footer class="main-footer container text-center py-4">
+        <p class="mb-0">&copy; 2026 CyberTrace. Образовательный проект.</p>
     </footer>
 
+    <!-- МОДАЛЬНОЕ ОКНО 1: Форма обратной связи -->
+    <div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content cyber-modal">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="feedbackModalLabel">Связь с наставником</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <form action="#" method="POST">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="fb-name" class="form-label">Имя и класс</label>
+                            <input type="text" class="form-control" id="fb-name" placeholder="Например: Иванова, 7 класс" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fb-email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="fb-email" placeholder="name@school.ru" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fb-msg" class="form-label">Вопрос по делу</label>
+                            <textarea class="form-control" id="fb-msg" rows="3" placeholder="Опиши, где застрял..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО 2: Информация о деле -->
+    <div class="modal fade" id="caseModal" tabindex="-1" aria-labelledby="caseModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content cyber-modal">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="caseModalLabel">Дело №3: Шифр Цезаря</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Ты уже раскрывал это дело 12.05.2026. Улика «Шифр» сохранена в профиле.</p>
+                    <p class="mb-0">Повторное прохождение поможет закрепить навык сдвига букв по алфавиту.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <a href="lab.html" class="btn btn-primary">Открыть тренажёр</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- НИЖНЕЕ МЕНЮ ДЛЯ МОБИЛЬНЫХ (как в макете Figma) -->
     <nav class="bottom-nav" aria-label="Мобильная навигация">
         <ul>
             <li><a href="index.html" class="active" aria-current="page"><span class="icon" aria-hidden="true">🔍</span>Дела</a></li>
@@ -104,5 +266,8 @@
             <li><a href="profile.html"><span class="icon" aria-hidden="true">👤</span>Профиль</a></li>
         </ul>
     </nav>
+
+    <!-- Bootstrap 5.3 JS Bundle (minified CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

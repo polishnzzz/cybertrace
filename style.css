@@ -6,6 +6,14 @@
     --text-main: #1B2A4A;
     --border-color: #E5E0D8;
     --white: #FFFFFF;
+
+    /* Переопределение переменных Bootstrap под палитру Figma */
+    --bs-primary: #7A8600;
+    --bs-secondary: #532509;
+    --bs-body-bg: #FCFAF5;
+    --bs-body-color: #1B2A4A;
+    --bs-border-color: #E5E0D8;
+    --bs-font-sans-serif: 'Roboto', sans-serif;
 }
 
 /* Защита от горизонтальной полоски прокрутки */
@@ -17,26 +25,20 @@ html, body {
     overflow-x: hidden;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-weight: 300;
     font-family: 'Roboto', sans-serif;
+}
+
+h1, h2, h3, .h4, .h5 {
+    font-weight: 600;
 }
 
 img {
     max-width: 100%;
     height: auto;
-}
-
-body {
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    font-weight: 300;
-}
-
-h1, h2, h3 {
-    font-weight: 600;
 }
 
 /* Доступность: ссылка "перейти к контенту" */
@@ -58,65 +60,37 @@ h1, h2, h3 {
     top: 10px;
 }
 
-/* =========== ШАПКА (ВСЕГДА В ОДНУ СТРОКУ) =========== */
-.main-header {
+/* =========== NAVBAR BOOTSTRAP В СТИЛЕ CYBERTRACE =========== */
+.cyber-navbar {
     background-color: var(--text-dark);
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 40px;
-    height: 80px;
-    gap: 20px;
-    flex-wrap: nowrap;
+    min-height: 80px;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
+.cyber-navbar .logo {
     color: var(--white);
     font-weight: 700;
     font-size: 22px;
-    gap: 10px;
-    flex-shrink: 0;
 }
 
-.logo img {
+.cyber-navbar .logo img {
     width: 55px;
     height: 55px;
     object-fit: contain;
 }
 
-.main-nav {
-    flex-shrink: 0;
-}
-
-.main-nav ul {
-    display: flex;
-    flex-direction: row; /* ВСЕГДА В СТРОКУ */
-    list-style: none;
-    gap: 30px;
-    align-items: center;
-}
-
-.main-nav a {
-    color: rgba(255, 255, 255, 0.85);
-    text-decoration: none;
+.cyber-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
     font-size: 16px;
     font-weight: 400;
     transition: color 0.3s;
     padding-bottom: 5px;
-    display: inline-block;
     white-space: nowrap;
 }
 
-.main-nav a:hover, .main-nav a.active {
-    color: var(--accent-green);
+.cyber-navbar .nav-link:hover,
+.cyber-navbar .nav-link.active {
+    color: var(--accent-green) !important;
     border-bottom: 3px solid var(--accent-green);
-}
-
-.user-profile {
-    flex-shrink: 0;
 }
 
 .user-profile img {
@@ -126,44 +100,28 @@ h1, h2, h3 {
     display: block;
 }
 
-/* =========== КОНТЕНТ =========== */
-main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 20px;
-    min-height: 70vh;
-}
-
+/* =========== ЗАГОЛОВОК СТРАНИЦЫ =========== */
 .page-title h1 {
     color: var(--text-dark);
     font-size: 32px;
-    margin-bottom: 10px;
     font-weight: 700;
 }
 
 .page-title p {
     color: var(--text-main);
-    opacity: 0.7;
-    margin-bottom: 40px;
+    opacity: 0.75;
 }
 
-.cases-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-/* =========== КАРТОЧКИ =========== */
-.case-card {
+/* =========== КАРТОЧКИ (BOOTSTRAP CARD) =========== */
+.case-card,
+.tool-card,
+.archive-item {
     background-color: var(--white);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+    border-radius: 16px !important;
     box-shadow: 0 4px 12px rgba(83, 37, 9, 0.05);
     transition: transform 0.2s, box-shadow 0.2s;
+    min-width: 0;
 }
 
 .case-card:hover {
@@ -172,36 +130,20 @@ main {
 }
 
 .card-header {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
     font-size: 13px;
-    margin-bottom: 15px;
     color: var(--text-main);
     opacity: 0.75;
 }
 
-.case-card h2 {
+.case-card .card-title {
     color: var(--text-dark);
-    font-size: 24px;
-    margin-bottom: 15px;
     font-weight: 500;
 }
 
-.case-card p {
+.case-card .card-text {
     color: var(--text-main);
     font-size: 15px;
     line-height: 1.5;
-    margin-bottom: 25px;
-    flex-grow: 1;
-}
-
-.card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
 }
 
 .difficulty {
@@ -210,161 +152,131 @@ main {
     font-size: 14px;
 }
 
-/* =========== КНОПКИ =========== */
+/* =========== КНОПКИ BOOTSTRAP ПОД ГРАДИЕНТ =========== */
 .btn {
-    padding: 10px 20px;
     border-radius: 12px;
-    text-decoration: none;
     font-weight: 500;
     font-size: 14px;
+    padding: 10px 20px;
     transition: all 0.3s;
-    border: none;
-    cursor: pointer;
-    text-align: center;
-    display: inline-block;
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #B1BD0A 0%, #7A8600 100%);
-    color: var(--white);
+    background: linear-gradient(135deg, #B1BD0A 0%, #7A8600 100%) !important;
+    border: none !important;
+    color: var(--white) !important;
 }
 
-.btn-primary:hover {
-    background: linear-gradient(135deg, #9BA709 0%, #5E6800 100%);
+.btn-primary:hover,
+.btn-primary:focus {
+    background: linear-gradient(135deg, #9BA709 0%, #5E6800 100%) !important;
     box-shadow: 0 4px 10px rgba(177, 189, 10, 0.3);
 }
 
 .btn-secondary {
-    background-color: transparent;
-    color: var(--text-dark);
-    border: 2px solid var(--text-dark);
+    background-color: transparent !important;
+    color: var(--text-dark) !important;
+    border: 2px solid var(--text-dark) !important;
 }
 
-/* =========== ЛАБОРАТОРИЯ =========== */
-.lab-tools {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+.btn-secondary:hover {
+    background-color: var(--text-dark) !important;
+    color: var(--white) !important;
 }
 
-.tool-card {
-    background-color: var(--white);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 24px;
-    min-width: 0;
-    box-shadow: 0 4px 12px rgba(83, 37, 9, 0.05);
+/* =========== ТАБЫ BOOTSTRAP =========== */
+.nav-tabs {
+    border-bottom-color: var(--border-color);
 }
 
-.tool-card h2 {
-    color: var(--text-dark);
-    margin-bottom: 20px;
-}
-
-.tool-card p {
-    margin-bottom: 15px;
-    line-height: 1.5;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-label {
-    font-weight: 500;
-    color: var(--text-dark);
-}
-
-input, select {
-    padding: 12px 16px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 15px;
-    background-color: var(--white);
+.nav-tabs .nav-link {
     color: var(--text-main);
-    font-family: 'Roboto', sans-serif;
-    width: 100%;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
 }
 
-input:focus, select:focus {
-    outline: none;
-    border-color: var(--accent-green);
+.nav-tabs .nav-link.active {
+    color: var(--text-dark);
+    background-color: transparent;
+    border-bottom: 3px solid var(--accent-green);
 }
 
-.algorithm-blocks {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.algorithm-blocks li {
-    background-color: #FFF6ED;
-    padding: 15px;
+/* =========== ФОРМЫ, АЛЕРТЫ, ПРОГРЕСС =========== */
+.form-control,
+.form-select {
+    border-color: var(--border-color);
     border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text-main);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 0.2rem rgba(177, 189, 10, 0.25);
+}
+
+.cyber-alert {
+    background-color: #FFF6ED;
+    border-color: var(--border-color);
+    color: var(--text-dark);
+    border-radius: 12px;
+}
+
+.cyber-progress {
+    background: linear-gradient(135deg, #B1BD0A 0%, #7A8600 100%);
+    font-weight: 500;
+}
+
+/* Конструктор алгоритмов */
+.algorithm-blocks .list-group-item {
+    background-color: #FFF6ED;
     border: 1px solid var(--border-color);
     font-weight: 500;
     color: var(--text-dark);
-    width: 100%;
+    border-radius: 8px !important;
+    margin-bottom: 8px;
 }
 
-.algorithm-blocks li.highlight {
+.algorithm-blocks .list-group-item.highlight {
     border: 2px dashed var(--accent-green);
     color: var(--accent-green-dark);
     background-color: transparent;
 }
 
-/* =========== АРХИВ =========== */
-.archive-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.archive-item {
-    background-color: var(--white);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 24px;
-    min-width: 0;
-    box-shadow: 0 4px 12px rgba(83, 37, 9, 0.05);
-}
-
-.archive-item p {
-    line-height: 1.5;
-    margin-bottom: 10px;
-}
-
-.archive-item figcaption {
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--text-dark);
-    margin-bottom: 15px;
-}
-
+/* Архив */
 .archive-item .meta {
     font-size: 14px;
     color: var(--text-main);
     opacity: 0.7;
-    margin: 15px 0;
 }
 
-.actions {
-    display: flex;
-    gap: 10px;
+/* Модальные окна */
+.cyber-modal {
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
 }
 
+.cyber-modal .modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+.cyber-modal .modal-title {
+    color: var(--text-dark);
+}
+
+.cyber-modal .modal-footer {
+    border-top-color: var(--border-color);
+}
+
+/* Футер */
 .main-footer {
-    text-align: center;
-    padding: 40px 20px;
     color: var(--text-main);
     opacity: 0.6;
 }
 
-/* По умолчанию нижнее меню скрыто на десктопе */
+/* Нижнее меню по умолчанию скрыто на ПК */
 .bottom-nav {
     display: none;
 }
@@ -384,16 +296,10 @@ input:focus, select:focus {
     }
 }
 
-.case-card, .tool-card, .archive-item {
+.case-card,
+.tool-card,
+.archive-item {
     animation: fadeIn 0.7s ease-out both;
-}
-
-.case-card:nth-child(2), .archive-item:nth-child(2) {
-    animation-delay: 0.1s;
-}
-
-.case-card:nth-child(3) {
-    animation-delay: 0.2s;
 }
 
 a:focus-visible,
@@ -414,45 +320,19 @@ select:focus-visible {
 }
 
 /* ======================================================= */
-/* =========== АДАПТИВ (МЕДИАЗАПРОСЫ) =================== */
+/* =========== АДАПТИВ =================================== */
 /* ======================================================= */
 
-/* --- ПЛАНШЕТЫ / НЕБОЛЬШИЕ ЭКРАНЫ (до 992px) --- */
-@media (max-width: 992px) {
-    .main-header {
-        padding: 0 20px;
-        gap: 15px;
-        height: 72px;
-    }
-
-    .logo {
+@media (max-width: 991.98px) {
+    .cyber-navbar .logo {
         font-size: 19px;
     }
 
-    .logo img {
+    .cyber-navbar .logo img {
         width: 45px;
         height: 45px;
     }
 
-    /* Ссылки сверху ОСТАЮТСЯ В СТРОКУ, просто чуть компактнее */
-    .main-nav ul {
-        flex-direction: row;
-        gap: 16px;
-    }
-
-    .main-nav a {
-        font-size: 14px;
-    }
-
-    .cases-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .lab-tools {
-        grid-template-columns: 1fr;
-    }
-
-    /* Заголовок меньше и по центру */
     .page-title h1 {
         font-size: 26px;
         text-align: center;
@@ -462,57 +342,27 @@ select:focus-visible {
         text-align: center;
         width: 100%;
     }
-
-    /* Изображения в контенте компактнее и по центру */
-    .case-card img,
-    .tool-card img,
-    .archive-item img {
-        max-width: 80%;
-        display: block;
-        margin: 0 auto 15px;
-    }
 }
 
-/* --- ТЕЛЕФОНЫ И УЗКИЕ ПЛАНШЕТЫ (до 768px) --- */
-@media (max-width: 768px) {
-    /* Шапка сверху остаётся в ОДНУ строку: лого слева, аватар справа */
-    .main-header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        height: 64px;
-        padding: 0 16px;
+@media (max-width: 767.98px) {
+    .cyber-navbar {
+        min-height: 64px;
     }
 
-    .logo {
+    .cyber-navbar .logo {
         font-size: 18px;
-        gap: 8px;
     }
 
-    .logo img {
+    .cyber-navbar .logo img {
         width: 38px;
         height: 38px;
-        margin: 0;
     }
 
     .user-profile img {
         width: 34px;
         height: 34px;
-        margin: 0;
     }
 
-    /* Верхнее меню прячем — вместо него будет нижнее */
-    .main-nav {
-        display: none;
-    }
-
-    /* Карточки и инструменты в колонку */
-    .cases-grid,
-    .lab-tools {
-        grid-template-columns: 1fr;
-    }
-
-    /* Заголовок меньше и по центру */
     .page-title h1 {
         font-size: 22px;
         text-align: center;
@@ -520,50 +370,32 @@ select:focus-visible {
 
     .page-title p {
         text-align: center;
-        width: 100%;
     }
 
-    /* Параграфы и ссылки-кнопки на 100% ширины */
-    .case-card p,
-    .tool-card p,
-    .archive-item p,
-    .page-title p,
-    .case-card .btn,
-    .tool-card .btn,
-    .archive-item .actions .btn {
+    /* Списки/футеры карточек в колонку на узком экране */
+    .card-footer,
+    .actions {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+
+    .card-footer .btn,
+    .actions .btn {
         width: 100%;
         display: block;
     }
 
-    .case-card, .tool-card, .archive-item {
-        padding: 18px;
-    }
-
-    .case-card h2 {
-        font-size: 21px;
-        text-align: center;
-    }
-
-    /* Списки/футеры карточек в колонку */
-    .card-footer {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .actions {
-        flex-direction: column;
-    }
-
-    .archive-item figcaption {
-        font-size: 18px;
-        text-align: center;
+    .case-card,
+    .tool-card,
+    .archive-item {
+        padding: 0;
     }
 
     main {
-        padding: 25px 15px 95px 15px;
+        padding-bottom: 95px !important;
     }
 
-    /* НИЖНЕЕ МЕНЮ КАК НА ВТОРОМ СКРИНЕ (В РЯД) */
+    /* Нижняя навигация как в макете Figma */
     .bottom-nav {
         display: block;
         position: fixed;
@@ -572,7 +404,7 @@ select:focus-visible {
         width: 100%;
         background-color: var(--white);
         border-top: 1px solid var(--border-color);
-        z-index: 1000;
+        z-index: 1030;
         padding-bottom: 6px;
         box-shadow: 0 -2px 10px rgba(83, 37, 9, 0.06);
     }
@@ -584,6 +416,7 @@ select:focus-visible {
         align-items: center;
         list-style: none;
         padding: 8px 0 4px 0;
+        margin: 0;
         width: 100%;
     }
 
