@@ -58,16 +58,17 @@ h1, h2, h3 {
     top: 10px;
 }
 
-/* =========== ШАПКА =========== */
+/* =========== ШАПКА (ВСЕГДА В ОДНУ СТРОКУ) =========== */
 .main-header {
     background-color: var(--text-dark);
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 40px;
-    min-height: 80px;
+    padding: 0 40px;
+    height: 80px;
     gap: 20px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .logo {
@@ -77,7 +78,7 @@ h1, h2, h3 {
     font-weight: 700;
     font-size: 22px;
     gap: 10px;
-    min-width: 0;
+    flex-shrink: 0;
 }
 
 .logo img {
@@ -87,11 +88,12 @@ h1, h2, h3 {
 }
 
 .main-nav {
-    min-width: 0;
+    flex-shrink: 0;
 }
 
 .main-nav ul {
     display: flex;
+    flex-direction: row; /* ВСЕГДА В СТРОКУ */
     list-style: none;
     gap: 30px;
     align-items: center;
@@ -105,11 +107,16 @@ h1, h2, h3 {
     transition: color 0.3s;
     padding-bottom: 5px;
     display: inline-block;
+    white-space: nowrap;
 }
 
 .main-nav a:hover, .main-nav a.active {
     color: var(--accent-green);
     border-bottom: 3px solid var(--accent-green);
+}
+
+.user-profile {
+    flex-shrink: 0;
 }
 
 .user-profile img {
@@ -357,6 +364,7 @@ input:focus, select:focus {
     opacity: 0.6;
 }
 
+/* По умолчанию нижнее меню скрыто на десктопе */
 .bottom-nav {
     display: none;
 }
@@ -388,7 +396,6 @@ input:focus, select:focus {
     animation-delay: 0.2s;
 }
 
-/* Видимый фокус для клавиатуры */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -397,7 +404,6 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
-/* Уважение к настройкам пользователя (отключение анимаций) */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -411,23 +417,31 @@ select:focus-visible {
 /* =========== АДАПТИВ (МЕДИАЗАПРОСЫ) =================== */
 /* ======================================================= */
 
-/* --- ПЛАНШЕТЫ (до 992px) --- */
+/* --- ПЛАНШЕТЫ / НЕБОЛЬШИЕ ЭКРАНЫ (до 992px) --- */
 @media (max-width: 992px) {
     .main-header {
-        padding: 12px 20px;
-        gap: 12px;
+        padding: 0 20px;
+        gap: 15px;
+        height: 72px;
     }
 
-    /* Список навигации в колонку, а не в строку */
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    /* Ссылки сверху ОСТАЮТСЯ В СТРОКУ, просто чуть компактнее */
     .main-nav ul {
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
+        flex-direction: row;
+        gap: 16px;
     }
 
     .main-nav a {
-        width: 100%;
-        text-align: center;
+        font-size: 14px;
     }
 
     .cases-grid {
@@ -449,55 +463,76 @@ select:focus-visible {
         width: 100%;
     }
 
-    /* Изображение компактнее и по центру */
-    .logo img,
-    .user-profile img {
-        margin: 0 auto;
+    /* Изображения в контенте компактнее и по центру */
+    .case-card img,
+    .tool-card img,
+    .archive-item img {
+        max-width: 80%;
+        display: block;
+        margin: 0 auto 15px;
     }
 }
 
-/* --- МОБИЛЬНЫЕ И УЗКИЕ ПЛАНШЕТЫ (до 768px) --- */
+/* --- ТЕЛЕФОНЫ И УЗКИЕ ПЛАНШЕТЫ (до 768px) --- */
 @media (max-width: 768px) {
+    /* Шапка сверху остаётся в ОДНУ строку: лого слева, аватар справа */
     .main-header {
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        padding: 15px;
-        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+        padding: 0 16px;
     }
 
     .logo {
-        justify-content: center;
-        font-size: 20px;
+        font-size: 18px;
+        gap: 8px;
     }
 
     .logo img {
-        width: 42px;
-        height: 42px;
-        max-width: 70%;
-        margin: 0 auto;
+        width: 38px;
+        height: 38px;
+        margin: 0;
     }
 
     .user-profile img {
-        width: 36px;
-        height: 36px;
-        margin: 0 auto;
+        width: 34px;
+        height: 34px;
+        margin: 0;
     }
 
-    /* Параграфы и ссылки на 100% ширины */
-    p, a {
+    /* Верхнее меню прячем — вместо него будет нижнее */
+    .main-nav {
+        display: none;
+    }
+
+    /* Карточки и инструменты в колонку */
+    .cases-grid,
+    .lab-tools {
+        grid-template-columns: 1fr;
+    }
+
+    /* Заголовок меньше и по центру */
+    .page-title h1 {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .page-title p {
+        text-align: center;
         width: 100%;
     }
 
-    .btn {
+    /* Параграфы и ссылки-кнопки на 100% ширины */
+    .case-card p,
+    .tool-card p,
+    .archive-item p,
+    .page-title p,
+    .case-card .btn,
+    .tool-card .btn,
+    .archive-item .actions .btn {
         width: 100%;
         display: block;
-    }
-
-    .main-nav ul {
-        flex-direction: column;
-        width: 100%;
-        align-items: center;
     }
 
     .case-card, .tool-card, .archive-item {
@@ -509,6 +544,7 @@ select:focus-visible {
         text-align: center;
     }
 
+    /* Списки/футеры карточек в колонку */
     .card-footer {
         flex-direction: column;
         align-items: stretch;
@@ -522,29 +558,12 @@ select:focus-visible {
         font-size: 18px;
         text-align: center;
     }
-}
-
-/* --- ТЕЛЕФОНЫ (до 576px) --- */
-@media (max-width: 576px) {
-    .cases-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .main-nav {
-        display: none;
-    }
-
-    /* Заголовок еще меньше и по центру */
-    .page-title h1 {
-        font-size: 22px;
-        text-align: center;
-    }
 
     main {
         padding: 25px 15px 95px 15px;
     }
 
-    /* Нижняя мобильная навигация как в макете Figma */
+    /* НИЖНЕЕ МЕНЮ КАК НА ВТОРОМ СКРИНЕ (В РЯД) */
     .bottom-nav {
         display: block;
         position: fixed;
@@ -560,7 +579,9 @@ select:focus-visible {
 
     .bottom-nav ul {
         display: flex;
+        flex-direction: row;
         justify-content: space-around;
+        align-items: center;
         list-style: none;
         padding: 8px 0 4px 0;
         width: 100%;
